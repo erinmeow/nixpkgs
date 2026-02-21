@@ -45,8 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
   cargoVendorDir = ".";
 
   postPatch = lib.optionalString (customLogo != null) ''
-    magick ${customLogo} -resize 128x128 data/custom_128.png
-    magick ${customLogo} -resize 256x256 data/custom_256.png
+    magick ${customLogo} -resize 128x128\! data/custom_128.png
+    magick ${customLogo} -resize 256x256\! data/custom_256.png
   '';
 
   nativeBuildInputs = [
